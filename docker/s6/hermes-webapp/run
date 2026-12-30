@@ -1,5 +1,6 @@
 #!/command/with-contenv bash
 # Hermes Webapp service (internal port 9120)
 exec 2>&1
-export HERMES_WEBAPP_PORT=9120
-exec hermes webapp --host 127.0.0.1 --port 9120
+export HERMES_HOME="${HERMES_HOME:-/root/.hermes}"
+export HERMES_WEBAPP_PORT="${HERMES_WEBAPP_PORT:-9120}"
+exec hermes webapp --host 127.0.0.1 --port "$HERMES_WEBAPP_PORT"

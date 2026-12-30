@@ -126,6 +126,7 @@ PLAN.md                this file (plan + progress log)
 
 > Append new entries at the top. Format: `date — what changed — evidence/test result`.
 
+- **2026-12-30 (v0.1.0-dev)** — P1 in progress: added Hermes Gateway s6 service, rewrote health-server.js (pure Node, no npm deps), added cloudflare-auto-provision.py (keepalive + per-app subdomains), added secrets.env.example. Borrowed HuggingMes keepalive pattern. Next: commit, tag v0.1.0, test deploy to maximam/HERMES.
 - **2026-12-30 (v0.0.1)** — P0 scaffold complete: VERSION file, backup/health-check scripts, release workflow, MODELSCOPE_LIMITS.md. Read official ModelScope docs (`/docs/studios/docker.md`, `/docs/studios/intro.md`, `/docs/studios/resource-selections.md`) and extracted hard limits (port 7860, persistent `/mnt/workspace`, runtime env injection, multi-port via reverse proxy). Committed as v0.0.1.
 - **2026-12-30** — Repo `macmam1/MRH-HermeScope` created (public). PLAN.md added.
   Next: P0 scaffold (Dockerfile, s6, Worker skeleton).
@@ -140,3 +141,4 @@ PLAN.md                this file (plan + progress log)
 - All Helm/Hermes release checks must use official sources only — no guesswork.
 - Git commits/actions are approval-gated by the user (MH).
 - Verify with real command output before claiming success.
+- **First deployment target**: `maximam/HERMES` Studio (replace existing HuggingMes-like setup).

@@ -1,0 +1,6 @@
+#!/command/with-contenv bash
+# Hermes Gateway service (internal port 9119)
+exec 2>&1
+export HERMES_HOME="${HERMES_HOME:-/root/.hermes}"
+export HERMES_GATEWAY_PORT="${HERMES_GATEWAY_PORT:-9119}"
+exec hermes gateway --host 127.0.0.1 --port "$HERMES_GATEWAY_PORT"
