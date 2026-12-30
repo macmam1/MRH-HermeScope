@@ -1,0 +1,22 @@
+# Cloudflare Worker — MRH-HermeScope
+#
+# This is a JavaScript Worker (no build step required). Deploy with:
+#   npx wrangler deploy --config cloudflare/worker/wrangler.toml
+#
+# Secrets to attach (set with `wrangler secret put`):
+#   STUDIO_UPSTREAM   full https URL of the ModelScope Studio ingress
+#   HERMES_APP_HOST   optional dedicated host for the Hermes webapp
+#   CODE_APP_HOST     optional dedicated host for Code Server
+#   UPSTREAM_PATIENT (optional) not used by this skeleton
+
+name = "mrh-hermescope-router"
+main = "cloudflare/worker/worker.js"
+compatibility_date = "2026-01-01"
+
+[[rules]]
+type = "Compile"
+include = ["**/*.js"]
+
+# Remove this and replace with your own zone once a domain is attached.
+# [vars]
+# STUDIO_UPSTREAM = "https://your-studio.api-inference.modelscope.ai"
