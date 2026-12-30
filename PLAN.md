@@ -126,6 +126,7 @@ PLAN.md                this file (plan + progress log)
 
 > Append new entries at the top. Format: `date — what changed — evidence/test result`.
 
+- **2026-12-30 (v0.0.1)** — P0 scaffold complete: VERSION file, backup/health-check scripts, release workflow, MODELSCOPE_LIMITS.md. Read official ModelScope docs (`/docs/studios/docker.md`, `/docs/studios/intro.md`, `/docs/studios/resource-selections.md`) and extracted hard limits (port 7860, persistent `/mnt/workspace`, runtime env injection, multi-port via reverse proxy). Committed as v0.0.1.
 - **2026-12-30** — Repo `macmam1/MRH-HermeScope` created (public). PLAN.md added.
   Next: P0 scaffold (Dockerfile, s6, Worker skeleton).
 

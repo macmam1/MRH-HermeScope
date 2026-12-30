@@ -1,0 +1,30 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: echo "ver=$(cat VERSION)" >> $GITHUB_OUTPUT
+      - name: Build Docker image
+        run: |
+          cd docker && docker build -t mrh-hermescope:${{ steps.v.outputs.ver }} .
+      - name: Create GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.v.outputs.ver }}
+          name: MRH-HermeScope v${{ steps.v.outputs.ver }}
+          generate_release_notes: true
+          files: |
+            VERSION
+            PLAN.md
